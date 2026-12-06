@@ -201,3 +201,22 @@
   #dailyDetail #dailyDetailBody > h3, #dailyDetail .daily-detail-intro {text-align:center;}
   #detailPanel .stop-grid {display:grid; grid-template-columns:minmax(0,1fr);}
 }
+@media (max-width: 760px) {
+  #dailyCards .daily-card {
+    justify-content: flex-start;
+  }
+
+  #dailyCards .daily-card > strong,
+  #dailyCards .daily-card > .daily-desc {
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  #detailPanel .detail-item > h3,
+  #dailyDetail .guide-block > h4 {
+    width: min(74%, 240px);
+    margin-inline: auto;
+    text-align: center;
+  }
+}
