@@ -667,6 +667,18 @@ const foodApps = [
 
 let activeDaily = null;
 
+const mobileCardSummaries = {
+  zh: { emergency: '报警·急救消防·外国人咨询' },
+  ko: {
+    shopping: '편의점·마트·백화점·쓰레기봉투',
+    food: '학생식당·주변 식당·배달',
+    delivery: '배송 조회·미수령·반품',
+    network: '유심·설치·연결 문제',
+    medical: '접수·처방·건강보험',
+    emergency: '경찰·구급·소방·상담'
+  }
+};
+
 function renderDaily() {
   const cards = byId('dailyCards');
   cards.replaceChildren();
@@ -692,7 +704,15 @@ function renderDaily() {
     const icon = element('span', 'daily-icon');
     icon.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${dailyIcons[guide.id]}"></path></svg>`;
     icon.setAttribute('aria-hidden', 'true');
-    button.append(icon, element('strong', '', title), element('span', 'daily-desc', summary));
+    const description = element('span', 'daily-desc', summary);
+    const shortSummary = mobileCardSummaries[currentLanguage]?.[guide.id];
+    if (shortSummary) {
+      description.replaceChildren(
+        element('span', 'card-summary-full', summary),
+        element('span', 'card-summary-short', shortSummary)
+      );
+    }
+    button.append(icon, element('strong', '', title), description);
     button.addEventListener('click', () => openDaily(guide.id, button.dataset.entry));
     (groupByTopic.get(guide.id) || cards).append(button);
   });

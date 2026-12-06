@@ -195,28 +195,47 @@
 #placesDirectory[open] > summary span:last-child {transform:rotate(180deg);}
 @media (max-width:760px) {
   #detailPanel .detail-item > h3, #dailyDetail .guide-block > h4 {
-    display:grid; place-items:center; width:fit-content; margin-inline:auto; text-align:center;
+    display:grid; place-items:center; width:min(74%, 240px); margin-inline:auto; text-align:center;
   }
   #detailPanel #detailTitle, #detailPanel #detailDesc,
   #dailyDetail #dailyDetailBody > h3, #dailyDetail .daily-detail-intro {text-align:center;}
   #detailPanel .stop-grid {display:grid; grid-template-columns:minmax(0,1fr);}
 }
+
+#dailyCards .card-summary-short { display: none; }
+
 @media (max-width: 760px) {
+  #dailyCards .topic-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   #dailyCards .daily-card {
-    justify-content: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 60px;
+    min-height: 60px;
+    padding: 5px 3px;
+    gap: 3px;
   }
 
   #dailyCards .daily-card > strong,
   #dailyCards .daily-card > .daily-desc {
+    margin: 0;
     width: 100%;
     text-align: center;
-    text-wrap: balance;
+    white-space: nowrap;
+    line-height: 1.45;
   }
 
-  #detailPanel .detail-item > h3,
-  #dailyDetail .guide-block > h4 {
-    width: min(74%, 240px);
-    margin-inline: auto;
-    text-align: center;
-  }
+  #dailyCards .daily-card > strong { font-size: clamp(13px, 3.6vw, 15px); }
+  #dailyCards .daily-card > .daily-desc { font-size: clamp(11px, 3vw, 13px); }
+}
+
+@media (max-width: 520px) {
+  #dailyCards .card-summary-full { display: none; }
+  #dailyCards .card-summary-short { display: inline; }
 }
